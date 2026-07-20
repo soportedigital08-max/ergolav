@@ -1,89 +1,82 @@
-# 10 — Presupuesto y Tiempos
+# 10 — Presupuesto y Tiempos — ERGOLAV
 
-Proyecto **ERGOLAV — Plataforma de Cursos y Constancia Digital (SRT)**.
-Presupuesto orientativo para presentar al cliente. Los valores en **AR$** salvo donde se
-indique USD. Las tarifas de mercado y comisiones son referencias conocidas del ecosistema
-AR (no cotizaciones en vivo). Completar los campos `<TU_...>` con tus números reales.
-
----
-
-## A. Alcance incluido en el MVP
-- Catálogo de 6 cursos (Manejo de Cargas, Riesgo Eléctrico, EPP, Manejo Defensivo,
-  Ergonomía, Pausas Activas).
-- Alta simple por **DNI + nombre + empresa** (mobile-first / responsive).
-- **Pago:** Mercado Pago (Checkout Pro) + transferencia manual confirmada por admin.
-- Acceso gated al video (YouTube no listado) tras pago.
-- Quiz + aprobación (quizzes ya existentes, pasados a BD).
-- **Constancia Digital:** PDF + firma (Nivel A: imagen + hash + timestamp + QR). Nivel B
-  (firma PKI `.pfx`) al tener el certificado ARSAT.
-- **Panel interno ERGOLAV:** altas asistidas, carga presencial, confirmar pagos.
-- **Endpoint público de verificación** (QR para A.R.T. / empleador).
-- Cupones para empresas (N cupones → N DNIs → N certificados personales).
+> Actualizado con los números del proveedor (Soporte Digital).
+> Cotización de referencia usada para el cuadro dual: **USD 1 = $1.200 AR** (julio 2026,
+> valor ilustrativo — ajustar al cambio real al enviar).
 
 ---
 
-## B. Tiempos estimados (1 dev)
-| Fase | Contenido | Días hábiles |
-|---|---|---|
-| 0 | Setup: repo, Supabase, MP sandbox, quizzes a BD | 3–5 |
-| 1 | MVP end-to-end (1 curso piloto + flujo completo) | 15–20 |
-| 2 | Presencial + cupones empresas | 8–10 |
-| 3 | Firma PKI real (cuando Leandro tenga el `.pfx`) | 3–5 |
+## A. Lo que se entrega (Alcance MVP)
+Plataforma web **responsive / mobile-first** donde el alumno:
+1. Elige curso (catálogo de 6 cursos ya existentes).
+2. Abona (Mercado Pago o transferencia) → se habilita el acceso.
+3. Ve el video (YouTube no listado, embebido solo tras pago) + responde evaluación.
+4. Recibe **Constancia Digital** (PDF + firma + hash + timestamp + QR) con respaldo
+   **SRT** (Disposición DI-2022-129935649), verificable por empleador/A.R.T.
 
-- **MVP en producción (Fase 0+1):** ~4 a 6 semanas.
-- **Todo (Fase 0+1+2+3):** ~6 a 8 semanas.
-
----
-
-## C. Honorarios de desarrollo (completar)
-> Referencia de mercado AR 2026 (freelance dev web): Junior USD 8–15/h · Semi USD 15–30/h
-> · Senior/especializado (Next.js + pagos + firma + norma) USD 30–60/h · Agencia USD 50–100/h.
-
-| Concepto | Horas est. | Tarifa `<TU_USD_H>` | Subtotal USD |
-|---|---|---|---|
-| Fase 0 (setup) | 20–35 | | |
-| Fase 1 (MVP) | 110–150 | | |
-| Fase 2 (empresas/presencial) | 50–70 | | |
-| Fase 3 (firma PKI) | 20–30 | | |
-| **Total horas** | **200–285** | | **<TOTAL_USD>** |
-
-**Opciones de cobro (elegir una para presentar):**
-1. **Por horas:** `<TU_USD_H>` USD/h × horas reales.
-2. **Precio cerrado por fases:** Fase 0+1 = `<X_USD>` · Fase 2+3 = `<Y_USD>`.
-3. **Honorarios + costos del cliente:** tu dev + los costos operativos (ver sección D).
-
-> 💡 Si sos reseller wnPower y te habilitan Node.js, el hosting mensual es $0 → el único
-> costo fijo recurrente del cliente sería el dominio (anual) y comisiones de MP por venta.
+Incluye además:
+- **Modo presencial** (carga manual de constancias en el mismo módulo).
+- **Cupones para empresas** (N cupones → N DNIs → N certificados personales).
+- **Panel interno ERGOLAV** (altas asistidas 24/7, confirmar pagos, firmar).
+- **Fácil de actualizar:** cursos, videos, quizzes y textos se editan desde el panel
+  (no hardcodeado) → agregar contenido futuro no requiere reprogramar.
 
 ---
 
-## D. Costos operativos (los paga el CLIENTE, no tu dev)
-| Ítem | Costo | Quién lo paga | Nota |
-|---|---|---|---|
-| **Dominio ergolav.com.ar** | $8.500 (NIC AR) | Cliente | Costo base |
-| **Gestión de dominio (markup ×3)** | $25.500 total | Cliente | Incluye compra + DNS + soporte |
-| **Hosting** | $0 si wnPower habilita Node, o Cloudflare Pages (gratis, comercial OK), o Vercel Pro US$20/mo | Cliente | Ver sección E |
-| **Base de datos (Supabase/Neon)** | Free → ~US$25/mo si escala | Cliente | Arranca gratis |
-| **Mercado Pago** | Comisión **~6% a ~12% por venta** (sin mensualidad) | Cliente | Costo por transacción, no tuyo |
-| **Certificado digital ARSAT** | Tasa única (consultar en portal) | Cliente | Firma personal de Leandro (Nivel B) |
-| **Dominio (anual)** | ~$8.500/año al renovar | Cliente | |
+## B. Inversión del cliente — discriminada
+
+### B1. Setup / habilitación (MOVIDA cerrada)
+| Ítem | Detalle | AR$ | USD |
+|---|---|---:|---:|
+| Gestión de dominio **ergolav.com.ar** | Costo NIC $8.500 + markup x3 (compra + DNS + soporte) | **25.500** | 21,25 |
+| **Subtotal movida** | | **25.500** | **21,25** |
+
+### B2. Desarrollo de la plataforma (MOVIDA cerrada)
+| Ítem | Detalle | AR$ | USD |
+|---|---|---:|---:|
+| Armado completo MVP | Catálogo + pago + curso + Constancia Digital + panel + verificación QR + responsivo | **Incluido en total** | |
+| **Subtotal desarrollo** | (ver Total) | | |
+
+### B3. Hosting (infraestructura del proveedor)
+| Ítem | Detalle | AR$ | USD |
+|---|---|---:|---:|
+| Hosting Node.js (wnPower Reseller I) | Cubierto por la infraestructura del proveedor — **$0 para el cliente en el precio inicial** | **0** | 0 |
+| Dominio (anual, al renovar) | ~$8.500/año | 8.500/año | ~7/año |
+
+### B4. Costos operativos del cliente (fuera de la movida)
+| Ítem | Detalle | AR$ | USD |
+|---|---|---:|---:|
+| Mercado Pago | Comisión **~6% a ~12% por venta** (sin mensualidad). Cuenta del cliente. | a cargo del cliente | |
+| Certificado digital ARSAT | Tasa única (Leandro lo gestiona). Firma PKI Nivel B. | a cargo del cliente | |
+| Base de datos (Supabase/Neon) | Arranca gratis; ~US$25/mo solo si escala mucho | 0 → ~30.000/mo | 0 → 25/mo |
 
 ---
 
-## E. Decisión de hosting (depende de wnPower)
-- ✅ **Si wnPower habilita Node.js (reseller I):** hostear ahí → **$0 mensual**.
-- ✅ **Fallback inmediato:** **Cloudflare Pages** (gratis, **permite uso comercial**) +
-  dominio ergolav.com.ar apuntado por DNS. Mercado Pago funciona igual (es tu código).
-- ⚠️ **Vercel Hobby:** SÍ integra MP técnicamente, PERO **prohíbe uso comercial** en sus
-  términos → no válido para producción al cobrar cursos. **Vercel Pro** (US$20/mo) es la
-  opción si se quiere la conveniencia de Vercel.
+## C. TOTALES (lo que el cliente abona al proveedor ahora)
+| Concepto | AR$ | USD |
+|---|---:|---:|
+| Gestión dominio (movida) | 25.500 | 21,25 |
+| Armado de plataforma (movida) | **a definir por el proveedor** | |
+| **TOTAL INICIAL** | 25.500 + armado | 21,25 + armado |
+
+> ⚠️ El valor del "Armado de plataforma" es una **movida cerrada** que el proveedor
+> cotiza aparte (no por hora). Se completa al enviar el presupuesto. El hosting NO suma
+> costo mensual en el inicio porque el proveedor ya cuenta con la infraestructura.
 
 ---
 
-## F. Resumen para el cliente (borrador)
-> "Plataforma online simple (mobile-first) donde el alumno paga, ve el curso y recibe una
-> **Constancia Digital con respaldo SRT** (válida ante empleadores y A.R.T., verificable
-> por QR). Incluye modo presencial y cupones para empresas.
-> **Inversión:** desarrollo `<TOTAL_USD>` + costos operativos (dominio $25.500 gestionado,
-> hosting según opción, comisión MP ~6–12% por venta, certificado ARSAT aparte).
-> **Tiempo:** MVP en 4–6 semanas."
+## D. Mensualidad opcional de mantenimiento (sugerida)
+Para que el cliente no se preocupe por actualizaciones, backup y soporte:
+| Ítem | AR$ | USD |
+|---|---:|---:|
+| Mantenimiento + soporte + backups + actualizar cursos/quizzes | **a definir** (sugerido: equivalente a 1–2 hs/mes) | |
+
+---
+
+## E. Notas para futuros clientes (reutilizable)
+- Mercado Pago: integrar siempre (cuenta del cliente, comisión por venta a su cargo).
+- Hosting: si el cliente no tiene infraestructura, cotizar Vercel Pro (US$20/mo) o
+  Cloudflare Pages (gratis, comercial OK).
+- Constancia Digital con respaldo SRT: diferenciador de valor, incluirlo en toda
+  propuesta de cursos online.
+- Facilidad de edición: arquitectura tipo CMS (panel), no hardcodeado.
