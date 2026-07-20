@@ -1,226 +1,262 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-<title>ERGOLAV · Demo de Plataforma</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ERGOLAV · Prototipo Funcional</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
+  /* === BASE VISUAL: prototipo original ERGOLAV (rojo / negro / blanco) === */
   :root{
-    --azul:#0f3d57; --azul2:#1b6ea8; --naranja:#f39200; --gris:#5b6b73; --bg:#f4f6f8; --card:#fff;
+    --rojo:#d11f2a; --rojo-osc:#9e1219; --negro:#1a1a1a; --gris-f:#f4f5f7;
+    --gris-b:#e3e6ea; --gris-t:#5b6168; --verde:#1f9d55; --ok:#1f9d55; --blanco:#fff;
+    --radio:14px; --sombra:0 1px 3px rgba(0,0,0,.08),0 8px 24px rgba(0,0,0,.06);
+    --fuente:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
   }
-  *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:#1a2730}
-  .topbar{background:var(--azul);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
-  .topbar b{font-size:18px;letter-spacing:.5px}
-  .topbar .tag{margin-left:auto;background:var(--naranja);color:#1a2730;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
-  .wrap{max-width:760px;margin:0 auto;padding:20px}
-  .card{background:var(--card);border-radius:14px;padding:22px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-bottom:18px}
-  h2{margin:0 0 6px;color:var(--azul)}
-  p.sub{margin:0 0 16px;color:var(--gris);font-size:14px}
-  label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
-  input{width:100%;padding:12px;border:1.5px solid #d4dde2;border-radius:10px;font-size:15px}
-  input:focus{outline:none;border-color:var(--azul2)}
-  button{width:100%;margin-top:16px;padding:14px;border:0;border-radius:10px;background:var(--azul2);color:#fff;font-size:16px;font-weight:700;cursor:pointer}
-  button.ghost{background:#e8eef2;color:var(--azul)}
-  button.naranja{background:var(--naranja);color:#1a2730}
-  .quiz-q{margin:16px 0;padding:14px;border:1.5px solid #e3e9ed;border-radius:10px}
-  .quiz-q b{display:block;margin-bottom:8px}
-  .opt{display:flex;gap:10px;align-items:center;padding:8px;border-radius:8px;cursor:pointer}
-  .opt:hover{background:#f0f5f8}
-  .ok{color:#1a7f37;font-weight:700}
-  .bad{color:#c0392b;font-weight:700}
-  .hidden{display:none}
-  .step{display:none}
-  .step.active{display:block}
-  .pill{display:inline-block;background:#e7f1f7;color:var(--azul2);padding:4px 10px;border-radius:20px;font-size:13px;font-weight:600}
-  .center{text-align:center}
-  .demo-note{background:#fff7e6;border:1px solid #f3d99b;color:#7a5a00;padding:10px 14px;border-radius:10px;font-size:13px;margin-bottom:16px}
-  iframe{border:0;border-radius:12px;width:100%;aspect-ratio:16/9;background:#000}
-  .row{display:flex;gap:10px}
-  .row>*{flex:1}
-  .logo-ergo{font-weight:900;color:var(--azul);letter-spacing:1px;font-size:20px}
-  .logo-ergo span{color:var(--naranja)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--fuente);color:var(--negro);background:var(--gris-f);line-height:1.45}
+  .mock{display:flex;gap:22px;padding:26px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+  .phone{width:360px;background:var(--blanco);border-radius:22px;box-shadow:var(--sombra);
+    overflow:hidden;border:1px solid var(--gris-b);position:sticky;top:26px}
+  .bar{height:8px;background:linear-gradient(90deg,var(--rojo),var(--rojo-osc))}
+  .head{padding:16px 18px 12px;text-align:center;border-bottom:1px solid var(--gris-b)}
+  .logo{font-weight:800;font-size:24px;letter-spacing:-.5px}
+  .logo .r{color:var(--rojo)} .logo .n{color:var(--negro)}
+  .tag{font-size:10px;letter-spacing:2px;color:var(--rojo);font-weight:700;margin-top:2px}
+  .screen{padding:16px 16px 18px;min-height:430px}
+  .scr-title{font-size:15px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .chip{font-size:10px;font-weight:700;color:var(--rojo);background:#fdeaeb;padding:3px 8px;border-radius:20px}
+  .card{border:1px solid var(--gris-b);border-radius:var(--radio);padding:12px;margin-bottom:10px;background:var(--gris-f)}
+  .card h4{font-size:14px;margin-bottom:2px}
+  .card p{font-size:11px;color:var(--gris-t)}
+  .btn{display:block;width:100%;text-align:center;padding:12px;border-radius:10px;border:none;
+    font-weight:700;font-size:13px;cursor:pointer;font-family:inherit}
+  .btn-r{background:var(--rojo);color:#fff}
+  .btn-g{background:var(--gris-b);color:var(--negro)}
+  .btn-o{background:#fff;color:var(--rojo);border:1.5px solid var(--rojo)}
+  .field{background:#fff;border:1px solid var(--gris-b);border-radius:9px;padding:11px 12px;font-size:13px;margin-bottom:9px;color:var(--gris-t)}
+  .field b{color:var(--negro)}
+  input.in{background:#fff;border:1px solid var(--gris-b);border-radius:9px;padding:11px 12px;font-size:13px;margin-bottom:9px;width:100%;color:var(--negro);font-family:inherit}
+  input.in:focus{outline:none;border-color:var(--rojo)}
+  .video{background:#111;aspect-ratio:16/9;border-radius:10px;margin-bottom:12px;overflow:hidden}
+  .video iframe{border:0;width:100%;height:100%;display:block}
+  .quiz{font-size:12px;background:#fff;border:1px solid var(--gris-b);border-radius:9px;padding:10px;margin-bottom:8px}
+  .quiz .q{font-weight:600;margin-bottom:6px}
+  .opt{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--gris-t);margin:3px 0;cursor:pointer;padding:4px;border-radius:6px}
+  .opt:hover{background:var(--gris-f)}
+  .dot{width:13px;height:13px;border:1.5px solid var(--gris-b);border-radius:50%;flex:0 0 auto}
+  .dot.sel{background:var(--rojo);border-color:var(--rojo)}
+  .cert{border:2px solid var(--rojo);border-radius:12px;padding:16px;background:#fff;position:relative}
+  .cert .cne{font-size:11px;font-weight:800;color:var(--rojo);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+  .cert .ln{font-size:12px;margin:5px 0;display:flex;justify-content:space-between;border-bottom:1px dashed var(--gris-b);padding-bottom:4px}
+  .cert .ln span:first-child{color:var(--gris-t)}
+  .cert .ln b{font-weight:600}
+  .qr{width:76px;height:76px;background:
+    repeating-linear-gradient(0deg,#000 0 3px,#fff 3px 6px),
+    repeating-linear-gradient(90deg,#000 0 3px,#fff 3px 6px);
+    background-blend-mode:difference;margin:12px auto 6px;border-radius:6px}
+  .sello{position:absolute;right:10px;top:10px;width:54px;height:54px;border-radius:50%;
+    border:2px solid var(--verde);color:var(--verde);font-size:7px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(-14deg)}
+  .note{font-size:10px;color:var(--gris-t);text-align:center;margin-top:8px}
+  .legal{font-size:9px;color:var(--gris-t);text-align:center;margin-top:6px;line-height:1.3}
+  .aside{flex:1;min-width:300px;max-width:540px}
+  .aside h1{font-size:22px;margin-bottom:4px}
+  .aside h1 .r{color:var(--rojo)}
+  .aside .sub{color:var(--gris-t);font-size:13px;margin-bottom:18px}
+  .step{display:flex;gap:12px;padding:13px;border:1px solid var(--gris-b);border-radius:var(--radio);background:#fff;margin-bottom:10px}
+  .step .n{width:26px;height:26px;border-radius:50%;background:var(--rojo);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .step h3{font-size:13px;margin-bottom:3px}
+  .step p{font-size:12px;color:var(--gris-t)}
+  .step .ok{color:var(--ok);font-weight:700;font-size:11px}
+  .legend{font-size:11px;color:var(--gris-t);margin-top:14px;background:#fff;border:1px solid var(--gris-b);border-radius:var(--radio);padding:12px}
+  .legend b{color:var(--negro)}
+  .pills{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 2px}
+  .pill{font-size:11px;background:#fdeaeb;color:var(--rojo);padding:4px 10px;border-radius:20px;font-weight:600}
+  .nav{display:flex;gap:6px;justify-content:center;margin-top:10px}
+  .nav button{font-size:11px;padding:5px 10px;border:1px solid var(--gris-b);background:#fff;border-radius:8px;cursor:pointer;font-family:inherit}
+  .demo{font-size:10px;color:var(--gris-t);text-align:center;margin-top:8px;font-style:italic}
 </style>
 </head>
 <body>
-<div class="topbar">
-  <div class="logo-ergo">ERGO<span>LAV</span></div>
-  <span class="tag">DEMO · flujo completo</span>
-</div>
+  <div class="mock">
+    <!-- ===== TELÉFONO / PROTOTIPO FUNCIONAL ===== -->
+    <div class="phone">
+      <div class="bar"></div>
+      <div class="head">
+        <div class="logo"><span class="r">ERG</span><span class="n">OLAV</span></div>
+        <div class="tag">ERGONOMÍA · HIGIENE · SEGURIDAD</div>
+      </div>
+      <div class="screen" id="screen"></div>
+      <div class="nav">
+        <button onclick="go('registro')">Registro</button>
+        <button onclick="go('curso')">Curso</button>
+        <button onclick="go('certificado')">Certificado</button>
+      </div>
+    </div>
 
-<div class="wrap">
+    <!-- ===== EXPLICACIÓN PARA EL CLIENTE ===== -->
+    <div class="aside">
+      <h1>Plataforma <span class="r">ERGOLAV</span></h1>
+      <div class="sub">Prototipo funcional — el alumno hace el recorrido completo en 4 pasos, sin carga cognitiva.</div>
 
-  <div class="demo-note">
-    🧪 <b>Modo demostración:</b> los datos son de ejemplo (mock). No se conecta a pagos reales.
-    El usuario queda "aprobado" al completar el cuestionario para mostrar el certificado.
+      <div class="step">
+        <div class="n">1</div>
+        <div><h3>Se registra</h3><p>Ingresa DNI y nombre. Acceso simple, sin complicaciones.</p></div>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <div><h3>Accede al curso</h3><p>Video de YouTube embebido (no listado) dentro de la plataforma, solo para quien tiene el curso habilitado.</p></div>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <div><h3>Mira y responde</h3><p>Cuestionario corto debajo del video con corrección automática. Al aprobar, se genera la constancia. <span class="ok">Sin esperas.</span></p></div>
+      </div>
+      <div class="step">
+        <div class="n">4</div>
+        <div><h3>Recibe su Constancia</h3><p>PDF con datos del alumno, firma y código QR de verificación. <span class="ok">Respaldo SRT.</span></p></div>
+      </div>
+
+      <div class="pills">
+        <span class="pill">Virtual + Presencial</span>
+        <span class="pill">Cupones para empresas</span>
+        <span class="pill">Alta simple por DNI</span>
+        <span class="pill">Verificación por QR</span>
+      </div>
+
+      <div class="legend">
+        <b>¿Por qué el certificado tiene validez?</b> Cumple la Disposición SRT DI-2022-129935649:
+        lleva fecha, temática, capacitador (Leandro Schenone, Mat. CPHS 000152 PBA), modalidad y un
+        mecanismo de autenticidad (DNI + firma + hash + sellado de tiempo). El QR permite a la
+        A.R.T. o al empleador validarlo en segundos.
+      </div>
+      <div class="demo">Demostración con datos de ejemplo · sin pagos reales</div>
+    </div>
   </div>
-
-  <!-- PASO 1: REGISTRO -->
-  <section class="step active" id="s-registro">
-    <div class="card">
-      <h2>1 · Ingreso del alumno</h2>
-      <p class="sub">Registrate con tu DNI y nombre para acceder al curso de prueba.</p>
-      <label>DNI</label>
-      <input id="dni" inputmode="numeric" placeholder="Ej. 30123456" />
-      <label>Nombre y apellido</label>
-      <input id="nombre" placeholder="Ej. María González" />
-      <button onclick="irCurso()">Continuar al curso →</button>
-    </div>
-  </section>
-
-  <!-- PASO 2: CURSO + VIDEO + QUIZ -->
-  <section class="step" id="s-curso">
-    <div class="card">
-      <span class="pill">Curso de prueba</span>
-      <h2 id="curso-titulo" style="margin-top:10px">Ergonomía en Oficina</h2>
-      <p class="sub">Mirá el video y responde el cuestionario para obtener tu certificado.</p>
-      <iframe src="https://www.youtube.com/embed/b4Vp3rf0OdU" title="Video curso demo" allowfullscreen></iframe>
-    </div>
-
-    <div class="card">
-      <h2>Cuestionario</h2>
-      <p class="sub">Respondé las preguntas. Al aprobar, se genera el certificado.</p>
-      <div id="quiz"></div>
-      <button class="naranja" onclick="corregir()">Enviar respuestas</button>
-      <div id="resultado" style="margin-top:14px;font-size:16px"></div>
-    </div>
-  </section>
-
-  <!-- PASO 3: CERTIFICADO -->
-  <section class="step" id="s-cert">
-    <div class="card center">
-      <h2>✅ Curso aprobado</h2>
-      <p class="sub" id="cert-nombre">¡Felicitaciones!</p>
-      <button onclick="descargarCert()">📄 Descargar certificado (PDF)</button>
-      <button class="ghost" onclick="reiniciar()">Reiniciar demo</button>
-    </div>
-  </section>
-
-</div>
 
 <script>
 // ---------- MOCK DATA ----------
-const CURSO = {
-  titulo: "Ergonomía en Oficina",
-  fecha: new Date().toLocaleDateString('es-AR'),
-  capacitador: "Leandro Schenone",
-  matricula: "CPHS 000152 (PBA)"
-};
+const CURSO = { titulo:"Ergonomía en Oficina", fecha:new Date().toLocaleDateString('es-AR'),
+  capacitador:"Leandro Schenone", matricula:"CPHS 000152 (PBA)", video:"b4Vp3rf0OdU" };
 const QUIZ = [
   { p:"¿Cuál es la postura correcta frente a la computadora?",
-    o:["Encorvado","Espalda recta y pantalla a la altura de los ojos","Sentado al borde del asiento"],
-    r:1 },
+    o:["Encorvado","Espalda recta y pantalla a la altura de los ojos","Sentado al borde del asiento"], r:1 },
   { p:"¿Cada cuánto se recomienda cambiar de postura?",
-    o:["Nunca","Cada 2 horas aproximadamente","Una vez por día"],
-    r:1 },
+    o:["Nunca","Cada 2 horas aproximadamente","Una vez por día"], r:1 },
   { p:"¿Qué ayuda a prevenir lesiones de mano al teclear?",
-    o:["Apoyar muñecas en borde duro","Descansos y ejercicios de estiramiento","Teclar fuerte"],
-    r:1 }
+    o:["Apoyar muñecas en borde duro","Descansos y ejercicios de estiramiento","Teclar fuerte"], r:1 }
 ];
-
 let estado = { dni:"", nombre:"" };
 
-function show(id){
-  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  window.scrollTo(0,0);
+// ---------- PANTALLAS (mismo estilo del prototipo original) ----------
+const screens = {
+  registro: () => `
+    <div class="scr-title">Ingreso del alumno <span class="chip">demo</span></div>
+    <div class="card"><h4>Datos de acceso</h4><p>Registrate con tu DNI para continuar.</p></div>
+    <input class="in" id="dni" inputmode="numeric" placeholder="DNI (Ej. 30.123.456)">
+    <input class="in" id="nombre" placeholder="Nombre y apellido">
+    <button class="btn btn-r" onclick="irCurso()">Continuar al curso →</button>`,
+
+  curso: () => `
+    <div class="scr-title">${CURSO.titulo}</div>
+    <div class="video"><iframe src="https://www.youtube.com/embed/${CURSO.video}" title="Video del curso" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    <div class="quiz"><div class="q">Cuestionario</div>
+      ${QUIZ.map((q,i)=>`<div style="margin:8px 0">
+        <div style="font-weight:600;margin-bottom:4px">${i+1}. ${q.p}</div>
+        ${q.o.map((op,j)=>`<label class="opt" onclick="selOpt(${i},${j})"><span class="dot" id="d${i}_${j}"></span>${op}</label>`).join('')}
+      </div>`).join('')}
+    </div>
+    <button class="btn btn-r" onclick="corregir()">Enviar respuestas</button>
+    <div id="resultado" style="margin-top:10px;font-size:13px"></div>`,
+
+  certificado: () => `
+    <div class="scr-title">Tu Constancia Digital</div>
+    <div class="cert">
+      <div class="sello">SRT<br>VERIF.</div>
+      <div class="cne">Constancia Digital de Capacitación</div>
+      <div class="ln"><span>Alumno</span><b>${estado.nombre} · DNI ${estado.dni}</b></div>
+      <div class="ln"><span>Temática</span><b>${CURSO.titulo}</b></div>
+      <div class="ln"><span>Capacitador</span><b>${CURSO.capacitador} · Mat. ${CURSO.matricula}</b></div>
+      <div class="ln"><span>Modalidad</span><b>Virtual asincrónica</b></div>
+      <div class="ln"><span>Fecha</span><b>${CURSO.fecha}</b></div>
+      <div class="qr"></div>
+      <div class="note">Escaneá para verificar validez (A.R.T. / empleador)</div>
+      <div class="legal">Constancia digital de capacitación conforme a la normativa SRT, con sistema de verificación mediante código QR</div>
+    </div>
+    <button class="btn btn-o" style="margin-top:10px" onclick="descargarCert()">📄 Descargar PDF</button>`
+};
+
+function go(k){ document.getElementById('screen').innerHTML = screens[k](); window.scrollTo(0,0); }
+function selOpt(i,j){
+  for(let x=0;x<QUIZ[i].o.length;x++){ document.getElementById('d'+i+'_'+x).classList.remove('sel'); }
+  document.getElementById('d'+i+'_'+j).classList.add('sel');
 }
 function irCurso(){
   estado.dni = document.getElementById('dni').value.trim();
   estado.nombre = document.getElementById('nombre').value.trim();
   if(!estado.dni || !estado.nombre){ alert("Completá DNI y nombre para continuar."); return; }
-  document.getElementById('curso-titulo').textContent = CURSO.titulo;
-  renderQuiz();
-  show('s-curso');
-}
-function renderQuiz(){
-  const c = document.getElementById('quiz');
-  c.innerHTML = "";
-  QUIZ.forEach((q,i)=>{
-    const d = document.createElement('div');
-    d.className = "quiz-q";
-    d.innerHTML = "<b>"+(i+1)+". "+q.p+"</b>";
-    q.o.forEach((op,j)=>{
-      const l = document.createElement('label');
-      l.className = "opt";
-      l.innerHTML = '<input type="radio" name="q'+i+'" value="'+j+'"> '+op;
-      // delegar click en la label para que marque el radio (robusto en móvil)
-      l.addEventListener('click', ()=>{ const r=l.querySelector('input'); if(r) r.checked=true; });
-      d.appendChild(l);
-    });
-    c.appendChild(d);
-  });
+  go('curso');
 }
 function corregir(){
-  let bien = 0;
+  let bien=0;
   for(let i=0;i<QUIZ.length;i++){
-    const sel = document.querySelector('input[name="q'+i+'"]:checked');
-    const qs = document.querySelectorAll('.quiz-q')[i];
-    qs.querySelectorAll('.opt').forEach((o,idx)=>{
-      o.style.background = "";
-      if(idx===QUIZ[i].r) o.style.background = "#e7f7ec";
-    });
-    if(sel && parseInt(sel.value)===QUIZ[i].r) bien++;
+    const sel = document.querySelector('#d'+i+'_'+QUIZ[i].r);
+    if(sel && sel.classList.contains('sel')) bien++;
   }
-  const aprob = bien === QUIZ.length;
-  const r = document.getElementById('resultado');
-  if(aprob){
-    r.innerHTML = '<span class="ok">✔ Aprobado ('+bien+'/'+QUIZ.length+'). Generando certificado…</span>';
-    setTimeout(()=>{ document.getElementById('cert-nombre').textContent = "¡Felicitaciones, "+estado.nombre+"!"; show('s-cert'); }, 700);
+  const r=document.getElementById('resultado');
+  if(bien===QUIZ.length){
+    r.innerHTML='<span style="color:var(--ok);font-weight:700">✔ Aprobado ('+bien+'/'+QUIZ.length+'). Generando certificado…</span>';
+    setTimeout(()=>go('certificado'),700);
   } else {
-    r.innerHTML = '<span class="bad">✘ Obtenés '+bien+'/'+QUIZ.length+'. En la demo, completá todas bien para ver el certificado.</span>';
+    r.innerHTML='<span style="color:var(--rojo);font-weight:700">✘ Obtenés '+bien+'/'+QUIZ.length+'. En la demo, completá todas bien para ver el certificado.</span>';
   }
 }
 
-// ---------- CERTIFICADO PDF (jsPDF) ----------
+// ---------- CERTIFICADO PDF (jsPDF, paleta rojo/negro/blanco) ----------
 function descargarCert(){
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({orientation:"landscape", unit:"pt", format:"a4"});
   const W = doc.internal.pageSize.getWidth();
-  // fondo banda
-  doc.setFillColor(15,61,87); doc.rect(0,0,W,90,'F');
-  doc.setFillColor(243,146,0); doc.rect(0,90,W,6,'F');
+  const R = [209,31,42], N = [26,26,26];
+  // banda roja superior
+  doc.setFillColor(...R); doc.rect(0,0,W,90,'F');
   doc.setTextColor(255,255,255);
-  doc.setFont("helvetica","bold"); doc.setFontSize(26);
-  doc.text("ERGOLAV", 40, 50);
-  doc.setFont("helvetica","normal"); doc.setFontSize(12);
-  doc.text("Capacitación en Seguridad e Higiene", 40, 70);
+  doc.setFont("helvetica","bold"); doc.setFontSize(30);
+  doc.text("ERGOLAV", 40, 52);
+  doc.setFont("helvetica","normal"); doc.setFontSize(11);
+  doc.text("ERGONOMÍA · HIGIENE · SEGURIDAD", 40, 72);
   // cuerpo
-  doc.setTextColor(20,30,40);
-  doc.setFontSize(20); doc.setFont("helvetica","bold");
-  doc.text("CONSTANCIA DE CAPACITACIÓN", 40, 150);
+  doc.setTextColor(...N);
+  doc.setFontSize(18); doc.setFont("helvetica","bold");
+  doc.text("CONSTANCIA DIGITAL DE CAPACITACIÓN", 40, 140);
   doc.setFont("helvetica","normal"); doc.setFontSize(13);
-  doc.text("Certificamos que", 40, 190);
-  doc.setFont("helvetica","bold"); doc.setFontSize(18);
-  doc.text(estado.nombre, 40, 215);
+  doc.text("Certificamos que", 40, 178);
+  doc.setFont("helvetica","bold"); doc.setFontSize(17);
+  doc.text(estado.nombre, 40, 202);
   doc.setFont("helvetica","normal"); doc.setFontSize(13);
-  doc.text("DNI: "+estado.dni, 40, 240);
-  doc.text("Ha aprobado el curso:", 40, 270);
+  doc.text("DNI: "+estado.dni, 40, 228);
+  doc.text("Ha aprobado el curso:", 40, 258);
   doc.setFont("helvetica","bold"); doc.setFontSize(15);
-  doc.text(CURSO.titulo, 40, 292);
+  doc.text(CURSO.titulo, 40, 280);
   doc.setFont("helvetica","normal"); doc.setFontSize(12);
-  doc.text("Fecha de emisión: "+CURSO.fecha, 40, 322);
-  doc.text("Capacitador: "+CURSO.capacitador+"  ·  Matrícula: "+CURSO.matricula, 40, 344);
-  // firma (mock: linea + texto)
-  doc.setDrawColor(20,30,40); doc.line(40,390,220,390);
-  doc.setFontSize(11); doc.text("Firma del capacitador (demo)", 40, 405);
-  // QR mock (cuadro con texto)
-  const qx = W-200, qy=150, qs=120;
-  doc.setDrawColor(15,61,87); doc.setLineWidth(2); doc.rect(qx,qy,qs,qs);
-  doc.setFontSize(10); doc.setTextColor(15,61,87);
-  doc.text("QR de verificación", qx+18, qy+qs/2-4);
-  doc.text("(demo)", qx+40, qy+qs/2+10);
-  doc.setLineWidth(1); doc.setTextColor(90,107,115); doc.setFontSize(9);
-  doc.text("Constancia Digital · avalada por norma SRT (disposición DI-2022-129935649)", 40, 450);
+  doc.text("Capacitador: "+CURSO.capacitador+"   ·   Matrícula: "+CURSO.matricula, 40, 308);
+  doc.text("Fecha de emisión: "+CURSO.fecha, 40, 330);
+  // firma (mock)
+  doc.setDrawColor(...N); doc.setLineWidth(1); doc.line(40,372,210,372);
+  doc.setFontSize(10); doc.text("Firma del capacitador (demo)", 40, 386);
+  // QR mock
+  const qx=W-180, qy=150, qs=110;
+  doc.setDrawColor(...N); doc.setLineWidth(2); doc.rect(qx,qy,qs,qs);
+  doc.setFontSize(9); doc.setTextColor(...R); doc.setFont("helvetica","bold");
+  doc.text("VERIFICAR", qx+30, qy+qs/2);
+  doc.text("CÓDIGO QR", qx+24, qy+qs/2+14);
+  // texto legal nuevo
+  doc.setFont("helvetica","normal"); doc.setFontSize(8.5); doc.setTextColor(91,97,104);
+  const legal = "Constancia digital de capacitación conforme a la normativa SRT, con sistema de verificación mediante código QR";
+  doc.text(doc.splitTextToSize(legal, W-80), 40, 410);
   doc.save("Constancia_ERGOLAV_"+estado.dni+".pdf");
 }
-function reiniciar(){
-  estado={dni:"",nombre:""};
-  document.getElementById('dni').value="";
-  document.getElementById('nombre').value="";
-  show('s-registro');
-}
+go('registro');
 </script>
 </body>
 </html>

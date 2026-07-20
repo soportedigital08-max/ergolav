@@ -8,6 +8,7 @@ from reportlab.lib.enums import TA_LEFT, TA_CENTER
 from reportlab.platypus import (SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle,
                                  Image, ListFlowable, ListItem, HRFlowable)
 from reportlab.pdfbase.pdfmetrics import stringWidth
+from reportlab.lib.utils import ImageReader
 import os
 
 AZUL = colors.HexColor("#0f3d57")
@@ -38,15 +39,19 @@ story = []
 
 # ---- PORTADA / CABECERA ----
 if os.path.exists(LOGO):
-    img = Image(LOGO, width=46*mm, height=46*mm*0.32)
+    iw, ih = ImageReader(LOGO).getSize()
+    W = 40*mm
+    H = W * (ih/iw)   # mantiene proporción real (sin estirar)
+    img = Image(LOGO, width=W, height=H)
     img.hAlign = "LEFT"
     story.append(img)
-story.append(Spacer(1, 4))
+story.append(Spacer(1, 6))
 story.append(Paragraph("PROPUESTA COMERCIAL", S("pc", fontSize=10, textColor=GRIS, fontName="Helvetica-Bold")))
 story.append(Paragraph("Plataforma de Capacitaciones Online — ERGOLAV", titlebig))
 story.append(Spacer(1, 6))
 story.append(HRFlowable(width="100%", thickness=2, color=NARANJA))
 story.append(Spacer(1, 10))
+story.append(Paragraph("www.soporte.digital · www.soportedigital.com.ar", S("web", fontSize=9, textColor=AZUL2, fontName="Helvetica-Bold")))
 
 # ---- 1. INTRODUCCIÓN ----
 story.append(Paragraph("1 · Qué es la plataforma", h1))
@@ -89,8 +94,21 @@ story.append(Spacer(1,4))
 story.append(Paragraph("El acceso al curso se habilita pagando o usando un código de acceso (empresas). "
                        "Al aprobar el cuestionario se genera el certificado automáticamente.", small))
 
-# ---- 4. ALCANCE ACTUAL (MVP) ----
-story.append(Paragraph("4 · Alcance actual (MVP)", h1))
+# ---- 4. QUÉ ES UN MVP ----
+story.append(Paragraph("4 · Qué es un MVP", h1))
+story.append(Paragraph("MVP significa <b>Producto Mínimo Viable</b>. En lenguaje simple:", body))
+mvp_def = [
+    "Es una primera versión funcional, lista para usar.",
+    "Permite validar el sistema con usuarios reales.",
+    "Incluye lo esencial para cumplir el objetivo.",
+    "Puede ampliarse en el futuro con nuevas funciones.",
+]
+story.append(ListFlowable([ListItem(Paragraph(t, bullet), leftIndent=8) for t in mvp_def],
+                          bulletType="bullet", start="square", bulletColor=AZUL2))
+story.append(Paragraph("Empezamos con lo necesario para operar, y crecemos según la necesidad.", small))
+
+# ---- 5. ALCANCE ACTUAL (MVP) ----
+story.append(Paragraph("5 · Alcance actual (MVP)", h1))
 mvp = [
     "Usuarios: registro por DNI y nombre, acceso simple.",
     "Cursos: catálogo con video de YouTube (no listado) dentro de la plataforma.",
@@ -104,10 +122,10 @@ story.append(ListFlowable([ListItem(Paragraph(t, bullet), leftIndent=8) for t in
 story.append(Paragraph("Diseño pensado para que cualquier persona, con o sin experiencia, pueda completar "
                        "el curso sin complicaciones.", small))
 
-# ---- 5. EVOLUCIÓN FUTURA ----
-story.append(Paragraph("5 · Evolución futura (módulos adicionales)", h1))
+# ---- 6. EVOLUCIÓN FUTURA ----
+story.append(Paragraph("6 · Evolución futura (módulos adicionales)", h1))
 story.append(Paragraph("El sistema está preparado para crecer. Las siguientes mejoras son "
-                       "<b>módulos adicionales</b> que <b>requieren desarrollo extra</b> y se cotizan aparte:",
+                       "<b>funcionalidades adicionales</b> que <b>requieren desarrollo extra</b> y se cotizan aparte:",
                        body))
 fut = [
     "Firma digital certificada (ARSAT / PKI) para validación legal avanzada.",
@@ -118,13 +136,12 @@ fut = [
 story.append(ListFlowable([ListItem(Paragraph(t, bullet), leftIndent=8) for t in fut],
                           bulletType="bullet", start="circle", bulletColor=NARANJA))
 
-# ---- 6. INVERSIÓN ----
-story.append(Paragraph("6 · Inversión", h1))
+# ---- 7. INVERSIÓN (separada: desarrollo vs servicios adicionales) ----
+story.append(Paragraph("7 · Inversión", h1))
+story.append(Paragraph("<b>Desarrollo</b> (la plataforma MVP):", body))
 inv = Table([
-    [Paragraph("<b>Desarrollo</b>", body), Paragraph("$500.000", S("v", fontSize=13, textColor=AZUL, fontName="Helvetica-Bold"))],
+    [Paragraph("Desarrollo del MVP", body), Paragraph("$500.000", S("v", fontSize=14, textColor=AZUL, fontName="Helvetica-Bold"))],
     [Paragraph("Forma de pago", small), Paragraph("2 cuotas", body)],
-    [Paragraph("<b>Hosting mensual</b>", body), Paragraph("$45.000 / mes", S("v2", fontSize=13, textColor=AZUL, fontName="Helvetica-Bold"))],
-    [Paragraph("<b>Dominio anual</b>", body), Paragraph("$30.000 / año", S("v3", fontSize=13, textColor=AZUL, fontName="Helvetica-Bold"))],
 ], colWidths=[120*mm, 50*mm])
 inv.setStyle(TableStyle([
     ("BACKGROUND",(0,0),(-1,-1),BG),
@@ -135,11 +152,25 @@ inv.setStyle(TableStyle([
     ("LEFTPADDING",(0,0),(-1,-1),10),
 ]))
 story.append(inv)
-story.append(Paragraph("El hosting y el dominio son costos operativos recurrentes del funcionamiento de la "
-                       "plataforma en internet.", small))
+story.append(Paragraph("<b>Servicios adicionales</b> (NO incluidos en el desarrollo):", body))
+svc = Table([
+    [Paragraph("Hosting mensual", body), Paragraph("$45.000 / mes", S("v2", fontSize=13, textColor=AZUL, fontName="Helvetica-Bold"))],
+    [Paragraph("Dominio anual", body), Paragraph("$30.000 / año", S("v3", fontSize=13, textColor=AZUL, fontName="Helvetica-Bold"))],
+], colWidths=[120*mm, 50*mm])
+svc.setStyle(TableStyle([
+    ("BACKGROUND",(0,0),(-1,-1),colors.HexColor("#fff7e6")),
+    ("BOX",(0,0),(-1,-1),0.5,colors.HexColor("#f3d99b")),
+    ("INNERGRID",(0,0),(-1,-1),0.5,colors.HexColor("#f3d99b")),
+    ("VALIGN",(0,0),(-1,-1),"MIDDLE"),
+    ("TOPPADDING",(0,0),(-1,-1),7),("BOTTOMPADDING",(0,0),(-1,-1),7),
+    ("LEFTPADDING",(0,0),(-1,-1),10),
+]))
+story.append(svc)
+story.append(Paragraph("⚠ El hosting y el dominio son costos operativos recurrentes del funcionamiento de la "
+                       "plataforma en internet y <b>no están incluidos</b> en el valor de desarrollo.", small))
 
-# ---- 7. TIEMPOS ----
-story.append(Paragraph("7 · Tiempos", h1))
+# ---- 8. TIEMPOS ----
+story.append(Paragraph("8 · Tiempos", h1))
 story.append(Paragraph("Entrega estimada: <b>hasta 7 días</b> desde el inicio. Existe la posibilidad de "
                        "entrega anticipada según disponibilidad.", body))
 
