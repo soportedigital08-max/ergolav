@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ERGOLAV · Plataforma de Cursos y Constancia Digital</title>
+<style>
+  :root{
+    --rojo:#d11f2a; --rojo-osc:#9e1219; --negro:#1a1a1a; --gris-f:#f4f5f7;
+    --gris-b:#e3e6ea; --gris-t:#5b6168; --verde:#1f9d55; --ok:#1f9d55; --blanco:#fff;
+    --radio:14px; --sombra:0 1px 3px rgba(0,0,0,.08),0 8px 24px rgba(0,0,0,.06);
+    --fuente:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--fuente);color:var(--negro);background:var(--gris-f);line-height:1.45}
+  .mock{display:flex;gap:22px;padding:26px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+  .phone{width:340px;background:var(--blanco);border-radius:22px;box-shadow:var(--sombra);
+    overflow:hidden;border:1px solid var(--gris-b);position:sticky;top:26px}
+  .bar{height:8px;background:linear-gradient(90deg,var(--rojo),var(--rojo-osc))}
+  .head{padding:16px 18px 12px;text-align:center;border-bottom:1px solid var(--gris-b)}
+  .logo{font-weight:800;font-size:24px;letter-spacing:-.5px}
+  .logo .r{color:var(--rojo)} .logo .n{color:var(--negro)}
+  .tag{font-size:10px;letter-spacing:2px;color:var(--rojo);font-weight:700;margin-top:2px}
+  .screen{padding:16px 16px 18px;min-height:430px}
+  .scr-title{font-size:15px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .chip{font-size:10px;font-weight:700;color:var(--rojo);background:#fdeaeb;padding:3px 8px;border-radius:20px}
+  .card{border:1px solid var(--gris-b);border-radius:var(--radio);padding:12px;margin-bottom:10px;background:var(--gris-f)}
+  .card h4{font-size:14px;margin-bottom:2px}
+  .card p{font-size:11px;color:var(--gris-t)}
+  .btn{display:block;width:100%;text-align:center;padding:12px;border-radius:10px;border:none;
+    font-weight:700;font-size:13px;cursor:pointer;font-family:inherit}
+  .btn-r{background:var(--rojo);color:#fff}
+  .btn-g{background:var(--gris-b);color:var(--negro)}
+  .btn-o{background:#fff;color:var(--rojo);border:1.5px solid var(--rojo)}
+  .field{background:#fff;border:1px solid var(--gris-b);border-radius:9px;padding:11px 12px;font-size:13px;margin-bottom:9px;color:var(--gris-t)}
+  .field b{color:var(--negro)}
+  .video{background:#111;aspect-ratio:16/9;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;margin-bottom:12px}
+  .quiz{font-size:12px;background:#fff;border:1px solid var(--gris-b);border-radius:9px;padding:10px;margin-bottom:8px}
+  .quiz .q{font-weight:600;margin-bottom:6px}
+  .opt{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--gris-t);margin:3px 0}
+  .dot{width:13px;height:13px;border:1.5px solid var(--gris-b);border-radius:50%;flex:0 0 auto}
+  .dot.sel{background:var(--rojo);border-color:var(--rojo)}
+  .cert{border:2px solid var(--rojo);border-radius:12px;padding:16px;background:#fff;position:relative}
+  .cert .cne{font-size:11px;font-weight:800;color:var(--rojo);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+  .cert .ln{font-size:12px;margin:5px 0;display:flex;justify-content:space-between;border-bottom:1px dashed var(--gris-b);padding-bottom:4px}
+  .cert .ln span:first-child{color:var(--gris-t)}
+  .cert .ln b{font-weight:600}
+  .qr{width:76px;height:76px;background:
+    repeating-linear-gradient(0deg,#000 0 3px,#fff 3px 6px),
+    repeating-linear-gradient(90deg,#000 0 3px,#fff 3px 6px);
+    background-blend-mode:difference;margin:12px auto 6px;border-radius:6px}
+  .sello{position:absolute;right:10px;top:10px;width:54px;height:54px;border-radius:50%;
+    border:2px solid var(--verde);color:var(--verde);font-size:7px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(-14deg)}
+  .note{font-size:10px;color:var(--gris-t);text-align:center;margin-top:8px}
+  .aside{flex:1;min-width:300px;max-width:540px}
+  .aside h1{font-size:22px;margin-bottom:4px}
+  .aside h1 .r{color:var(--rojo)}
+  .aside .sub{color:var(--gris-t);font-size:13px;margin-bottom:18px}
+  .step{display:flex;gap:12px;padding:13px;border:1px solid var(--gris-b);border-radius:var(--radio);background:#fff;margin-bottom:10px}
+  .step .n{width:26px;height:26px;border-radius:50%;background:var(--rojo);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .step h3{font-size:13px;margin-bottom:3px}
+  .step p{font-size:12px;color:var(--gris-t)}
+  .step .ok{color:var(--ok);font-weight:700;font-size:11px}
+  .legend{font-size:11px;color:var(--gris-t);margin-top:14px;background:#fff;border:1px solid var(--gris-b);border-radius:var(--radio);padding:12px}
+  .legend b{color:var(--negro)}
+  .pills{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 2px}
+  .pill{font-size:11px;background:#fdeaeb;color:var(--rojo);padding:4px 10px;border-radius:20px;font-weight:600}
+  .nav{display:flex;gap:6px;justify-content:center;margin-top:10px}
+  .nav button{font-size:11px;padding:5px 10px;border:1px solid var(--gris-b);background:#fff;border-radius:8px;cursor:pointer;font-family:inherit}
+</style>
+</head>
+<body>
+  <div class="mock">
+    <!-- ===== TELÉFONO / PROTOTIPO ===== -->
+    <div class="phone">
+      <div class="bar"></div>
+      <div class="head">
+        <div class="logo"><span class="r">ERG</span><span class="n">OLAV</span></div>
+        <div class="tag">ERGONOMÍA · HIGIENE · SEGURIDAD</div>
+      </div>
+      <div class="screen" id="screen"></div>
+      <div class="nav">
+        <button onclick="go(0)">Catálogo</button>
+        <button onclick="go(1)">Pago</button>
+        <button onclick="go(2)">Curso</button>
+        <button onclick="go(3)">Certificado</button>
+      </div>
+    </div>
+
+    <!-- ===== EXPLICACIÓN PARA EL CLIENTE ===== -->
+    <div class="aside">
+      <h1>Plataforma <span class="r">ERGOLAV</span></h1>
+      <div class="sub">Prototipo del recorrido del alumno — simple, en 4 pasos, sin carga cognitiva.</div>
+
+      <div class="step">
+        <div class="n">1</div>
+        <div><h3>Elegís el curso</h3><p>Catálogo claro con los cursos que ya tenés armados (Manejo de Cargas, Riesgo Eléctrico, EPP, Manejo Defensivo, Ergonomía, Pausas Activas).</p></div>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <div><h3>Abonás y accedés</h3><p>Mercado Pago o transferencia. Una vez pagado, se habilita el video automáticamente. <span class="ok">Sin esperas.</span></p></div>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <div><h3>Mirás y respondés</h3><p>Video embebido + evaluación corta (la que ya usás en los forms). Al aprobar, se genera tu constancia.</p></div>
+      </div>
+      <div class="step">
+        <div class="n">4</div>
+        <div><h3>Recibís tu Constancia Digital</h3><p>PDF con los datos de ley + firma + código QR que cualquier empleador o A.R.T. puede verificar. <span class="ok">Respaldo SRT.</span></p></div>
+      </div>
+
+      <div class="pills">
+        <span class="pill">Virtual + Presencial</span>
+        <span class="pill">Cupones para empresas</span>
+        <span class="pill">Alta simple por DNI</span>
+        <span class="pill">Verificación por QR</span>
+        <span class="pill">Vía asistida 24/7</span>
+      </div>
+
+      <div class="legend">
+        <b>¿Por qué el certificado tiene validez?</b> Cumple la Disposición SRT DI-2022-129935649:
+        lleva fecha, temática, capacitador (Leandro Schenone, Mat. CPHS 000152 PBA), modalidad y un
+        mecanismo de autenticidad (DNI + firma + hash + sellado de tiempo). El QR permite a la
+        A.R.T. o al empleador validarlo en segundos. La huella/facial/SID <b>no son obligatorios</b>.
+      </div>
+    </div>
+  </div>
+
+<script>
+const screens = [
+  // 0 Catálogo
+  `<div class="scr-title">Cursos <span class="chip">online</span></div>
+   <div class="card"><h4>Manejo Manual de Cargas</h4><p>Asincrónico · 30 min</p></div>
+   <div class="card"><h4>Riesgo Eléctrico</h4><p>Asincrónico · 25 min</p></div>
+   <div class="card"><h4>Uso y Cuidado de EPP</h4><p>Asincrónico · 20 min</p></div>
+   <div class="card"><h4>Manejo Defensivo</h4><p>Asincrónico · 35 min</p></div>
+   <button class="btn btn-r" onclick="go(1)">Inscribirme</button>`,
+  // 1 Pago
+  `<div class="scr-title">Abonar capacitación</div>
+   <div class="field"><b>Nombre y Apellido</b><br>Juan Pérez</div>
+   <div class="field"><b>DNI</b><br>30.123.456</div>
+   <div class="field"><b>Empresa</b><br>Impo S.A.</div>
+   <div class="card"><h4>Total</h4><p>$X.XXX · Mercado Pago o Transferencia</p></div>
+   <button class="btn btn-r" onclick="go(2)">Pagar y acceder</button>
+   <button class="btn btn-g" onclick="go(0)">Volver</button>`,
+  // 2 Curso
+  `<div class="scr-title">Manejo Manual de Cargas</div>
+   <div class="video">▶ VIDEO (YouTube no listado)</div>
+   <div class="quiz"><div class="q">¿Postura correcta para levantar?</div>
+     <div class="opt"><span class="dot sel"></span>Espalda recta y piernas flexionadas</div>
+     <div class="opt"><span class="dot"></span>Espalda encorvada y piernas estiradas</div></div>
+   <div class="quiz"><div class="q">¿Dónde mantener la carga?</div>
+     <div class="opt"><span class="dot sel"></span>Cerca del cuerpo</div>
+     <div class="opt"><span class="dot"></span>Lejos del cuerpo</div></div>
+   <label class="opt" style="margin-top:8px"><span class="dot sel"></span> Asumo el compromiso</label>
+   <button class="btn btn-r" onclick="go(3)">Finalizar y certificar</button>`,
+  // 3 Certificado
+  `<div class="scr-title">Tu Constancia Digital</div>
+   <div class="cert">
+     <div class="sello">SRT<br>VERIF.</div>
+     <div class="cne">Constancia Digital de Capacitación</div>
+     <div class="ln"><span>Temática</span><b>Manejo Manual de Cargas</b></div>
+     <div class="ln"><span>Capacitador</span><b>L. Schenone · Mat. CPHS 000152 PBA</b></div>
+     <div class="ln"><span>Alumno</span><b>Juan Pérez · DNI 30.123.456</b></div>
+     <div class="ln"><span>Modalidad</span><b>Virtual asincrónica</b></div>
+     <div class="ln"><span>Fecha</span><b>20/07/2026</b></div>
+     <div class="qr"></div>
+     <div class="note">Escaneá para verificar validez (A.R.T. / empleador)</div>
+   </div>
+   <button class="btn btn-o" style="margin-top:10px">Descargar PDF</button>`
+];
+function go(i){ document.getElementById('screen').innerHTML = screens[i]; }
+go(0);
+</script>
+</body>
+</html>

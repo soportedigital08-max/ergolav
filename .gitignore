@@ -1,0 +1,16 @@
+# Videos de capacitación: NO se versionan (se hostean en YouTube no listado / R2).
+# El repo solo contiene documentación y el prototipo web.
+VIDEOS-*/
+**/*.mov
+**/*.mp4
+**/*.MOV
+Cap Virt NINO-*/
+
+# Sistema operativo / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+node_modules/
+.next/
+*.log
