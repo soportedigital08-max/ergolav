@@ -28,10 +28,15 @@ presenciales** en el mismo módulo de constancia.
    el certificado digital real (`.pfx`/`.p12`) para firma criptográfica (ver doc 07).
 4. **Pago obligatorio:** la capacitación se abona **sí o sí** antes de acceder. Medios:
    **Mercado Pago** y **transferencia bancaria** (confirmada por ERGOLAV).
-5. **Capacitación personal y única:** cada inscripción está atada a **un DNI**. Si una
-   empresa compra N capacitaciones, son N cupones para N DNIs distintos; cada persona hace
-   **su propio** curso y recibe **su propio** certificado.
-6. **Stack:** usar **Vercel** (evaluar cuenta). Videos en **YouTube** (no listado),
+|5. **Capacitación personal y única:** cada inscripción está atada a **un DNI**. Si una
+|   empresa compra N capacitaciones, son N cupones para N DNIs distintos; cada persona hace
+|   **su propio** curso y recibe **su propio** certificado.
+|6. **Acceso corporativo por código (cupón simple):** soporte para empresas que compran
+|   capacitaciones fuera del sistema, usando **códigos individuales de uso único** (ej.
+|   `ERGO-AB12CD`) que habilitan el acceso a un curso. Cada código corresponde a **una
+|   única inscripción (1 DNI)**. No es un sistema complejo de empresas: es un cupón
+|   que, al usarse en el registro, marca la inscripción como pagada.
+|7. **Stack:** usar **Vercel** (evaluar cuenta). Videos en **YouTube** (no listado),
    embebidos solo dentro de la pantalla del curso ya pagado.
 7. **Presupuesto:** empezar **todo gratuito**; si algo requiere pago, proponer la opción
    más económica con posibilidad de escalar (ver doc 08).
@@ -43,6 +48,9 @@ presenciales** en el mismo módulo de constancia.
 - Generación y descarga de la Constancia Digital (PDF + QR de verificación).
 - Panel interno de ERGOLAV: altas manuales, carga de presenciales, confirmación de
   transferencias, firma de certificados.
+- **Acceso corporativo por código (cupón simple):** el admin genera códigos de uso
+  único (ej. `ERGO-AB12CD`); una empresa los compra fuera del sistema y cada
+  código habilita a un DNI una inscripción pagada a un curso.
 - Endpoint público de **verificación** de certificados (para A.R.T. / SRT / empleador).
 
 ## Fuera de alcance del MVP (a futuro)

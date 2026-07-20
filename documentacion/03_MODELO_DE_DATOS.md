@@ -18,9 +18,16 @@ Base de datos relacional (Postgres). Entidades principales:
     (virtual_asincronica / presencial) · `acceso_habilitado` (bool)
   - **Regla de negocio:** una inscripción pagada corresponde a **un solo DNI**. No se puede
     "comprar uno y que lo haga otro".
-- **Cupon (para empresas)**
-  - `id` · `empresa_id` · `curso_id` · `cantidad` · `usados` · `codigo`
-  - La empresa compra N cupones y los asigna a N DNIs distintos.
+- **Cupon (código de uso único para acceso corporativo)**
+  - `id` · `curso_id` · `empresa` (opcional, solo referencia) · `codigo` (único,
+    ej. `ERGO-AB12CD`) · `usado` (boolean) · `fecha_uso` (datetime nullable) ·
+    `dni_asignado` (varchar nullable)
+  - **Reglas:**
+    - Un código **solo puede usarse una vez**.
+    - Al usarse, queda asociado a un **DNI** (`dni_asignado`).
+    - Genera una **Inscripcion con `estado_pago = aprobado`** (pagada) para ese DNI/curso.
+  - La empresa compra N códigos fuera del sistema; cada uno habilita a un DNI distinto.
+  - **No** es un sistema de empresas: la plataforma solo conoce código → DNI → inscripción.
 - **Pago**
   - `id` · `inscripcion_id` · `medio` (mercadopago / transferencia) · `monto` ·
     `estado` (pendiente/aprobado) · `referencia_mp` o `comprobante_transferencia`

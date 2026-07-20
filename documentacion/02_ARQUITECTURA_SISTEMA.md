@@ -42,8 +42,50 @@
   pagado/logueado.
 - **Servicio de firma + timestamp (TSA):** genera firma (imagen y/o PKI), sellado de
   tiempo RFC 3161 y hash del certificado → integridad y fecha cierta.
+- **Cupones (códigos de uso único):** el admin genera códigos (ej. `ERGO-AB12CD`)
+  que habilitan una inscripción pagada a un curso. Una empresa los compra fuera del
+  sistema; cada código = 1 DNI = 1 inscripción. **No** es un dashboard corporativo:
+  es un cupón simple validado en el registro.
 - **Endpoint público de verificación:** el QR del certificado apunta acá; cualquier
   empleador/A.R.T. valida autenticidad sin login.
+
+## Flujo de acceso: pago O cupón válido
+El acceso a un curso se habilita si se cumple **cualquiera** de:
+- `estado_pago = aprobado` (Mercado Pago / transferencia confirmada), O
+- `cupon válido ya usado` asociado al DNI (inscripción creada como pagada).
+
+```
+REGISTRO (login)
+  ├─ DNI + Nombre + Empresa
+  └─ Código de acceso (opcional)
+         │
+         ▼  (si hay código)
+   validarCupon(codigo):
+     · existe?  ─no─► error
+     · usado?   ─sí─► error
+         │ (válido)
+         ▼
+     marcar usado + asignar dni + crear Inscripcion(pagada=true)
+         │
+         ▼
+   ACCESO al curso (misma regla que pago)
+```
+
+## Relación entre entidades (cupón)
+```
+Cupon (código único, 1 uso)
+   │  al usarse:
+   ├─ usado = true
+   ├─ dni_asignado = <DNI del usuario>
+   └─ crea → Inscripcion(curso_id, dni, estado_pago=pagado)
+```
+El cupón **no** crea una "empresa" en el sistema; la empresa solo compra los códigos
+fuera de la plataforma. La plataforma solo conoce: código → DNI → inscripción pagada.
+
+## Admin simple (sin dashboard corporativo)
+- Generar N códigos (formato `ERGO-XXXXXX`) para un curso.
+- Listar códigos: usados / no usados (y a qué DNI).
+- Confirmar transferencias y cargar presenciales (ya en el MVP base).
 
 ## Roles
 | Rol | Puede |
